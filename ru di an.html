@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💌 Cho em hỏi điều chị này nhé...</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --pink:   #f5a623;
+  --pink2:  #e8870a;
+  --blush:  #fde9b8;
+  --peach:  #fdf5e6;
+  --white:  #fffdf7;
+  --muted:  #b8956a;
+  --text:   #3d2608;
+  --sage:   #e8d5a0;
+  --lavender: #f59e0b;
+}
+
+html,body{width:100%;height:100%;overflow:hidden}
+
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--peach);
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* ── Soft background ── */
+.bg{
+  position:fixed;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse 70% 60% at 10% 15%,  rgba(245,166,35,.18) 0%,transparent 60%),
+    radial-gradient(ellipse 60% 70% at 88% 85%,  rgba(232,195,100,.22) 0%,transparent 60%),
+    radial-gradient(ellipse 80% 50% at 50% 100%, rgba(253,220,120,.15) 0%,transparent 55%),
+    linear-gradient(170deg, #fffdf7 0%, #fdf5e6 45%, #fef0c7 100%);
+}
+
+/* ── Grain texture overlay ── */
+.grain{
+  position:fixed;inset:0;z-index:1;pointer-events:none;
+  opacity:.025;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:180px;
+}
+
+/* ── Floating things ── */
+#floats{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.fl{
+  position:absolute;
+  animation:floatDrift linear forwards;
+  pointer-events:none;user-select:none;
+  opacity:0;
+}
+@keyframes floatDrift{
+  0%  {transform:translateY(108vh) rotate(0deg) scale(.7); opacity:0}
+  6%  {opacity:1}
+  88% {opacity:.8}
+  100%{transform:translateY(-8vh)  rotate(420deg) scale(1.1); opacity:0}
+}
+
+/* ── Card ── */
+.card{
+  position:relative;z-index:10;
+  background:rgba(255,253,247,.85);
+  backdrop-filter:blur(24px) saturate(130%);
+  -webkit-backdrop-filter:blur(24px) saturate(130%);
+  border:1px solid rgba(245,166,35,.25);
+  border-radius:32px;
+  padding:50px 46px 46px;
+  max-width:480px;width:92vw;
+  text-align:center;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.95) inset,
+    0 24px 64px rgba(180,100,10,.09),
+    0 4px 20px rgba(180,100,10,.06),
+    0 1px 3px  rgba(180,100,10,.07);
+  animation:cardIn 1s cubic-bezier(.34,1.5,.64,1) both;
+}
+@keyframes cardIn{
+  from{opacity:0;transform:translateY(36px) scale(.93)}
+  to  {opacity:1;transform:none}
+}
+
+/* tiny deco dots on card edges */
+.card::before,.card::after{
+  content:'';position:absolute;border-radius:50%;
+  background:var(--pink);opacity:.45;
+}
+.card::before{width:8px;height:8px;top:22px;left:22px;
+  box-shadow:0 0 0 3px rgba(245,166,35,.18)}
+.card::after {width:8px;height:8px;top:22px;right:22px;
+  box-shadow:0 0 0 3px rgba(245,166,35,.18)}
+
+/* ── Avatar ── */
+.avi-wrap{
+  width:130px;height:130px;margin:0 auto 26px;
+  position:relative;
+}
+
+/* soft glow ring - no spinning, just breathing */
+.avi-glow{
+  position:absolute;inset:-8px;border-radius:50%;
+  background:radial-gradient(circle, rgba(245,166,35,.48) 0%, transparent 70%);
+  animation:glowBreathe 3s ease-in-out infinite;
+  z-index:0;
+}
+@keyframes glowBreathe{
+  0%,100%{transform:scale(1);opacity:.7}
+  50%    {transform:scale(1.18);opacity:1}
+}
+
+.avi-border{
+  position:absolute;inset:0;border-radius:50%;
+  border:2px solid rgba(245,166,35,.48);z-index:1;
+}
+
+.avi-inner{
+  position:absolute;inset:0;z-index:2;border-radius:50%;overflow:hidden;
+  background:linear-gradient(145deg,#fde8a0,#fbc95a);
+  display:flex;align-items:center;justify-content:center;
+  font-size:4rem;
+}
+.avi-inner img{width:100%;height:100%;object-fit:cover}
+
+.avi-badge{
+  position:absolute;bottom:2px;right:2px;z-index:5;
+  width:30px;height:30px;border-radius:50%;
+  background:#fff;
+  border:2px solid rgba(245,166,35,.55);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.95rem;
+  animation:badgeTick 2s ease-in-out infinite;
+  box-shadow:0 2px 8px rgba(180,100,10,.16);
+}
+@keyframes badgeTick{
+  0%,100%{transform:scale(1)}
+  40%    {transform:scale(1.28)}
+  60%    {transform:scale(.92)}
+}
+
+/* ── Label ── */
+.label{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:.7rem;font-weight:600;letter-spacing:2.8px;text-transform:uppercase;
+  color:var(--muted);margin-bottom:16px;
+  padding:5px 14px;
+  background:rgba(245,166,35,.13);
+  border:1px solid rgba(245,166,35,.22);
+  border-radius:100px;
+}
+
+/* ── Heading ── */
+.question{
+  font-family:'Lora',serif;
+  font-size:clamp(1.5rem,4.8vw,1.95rem);
+  font-weight:600;color:var(--text);
+  line-height:1.42;margin-bottom:8px;
+  letter-spacing:-.01em;
+}
+.question em{
+  font-style:italic;
+  color:var(--pink2);
+}
+
+/* thin divider */
+.line{
+  width:36px;height:1.5px;margin:16px auto;
+  background:linear-gradient(90deg,transparent,var(--pink),transparent);
+  border-radius:2px;
+  opacity:.6;
+}
+
+.note{
+  font-size:.875rem;
+  color:rgba(61,38,8,.44);
+  line-height:1.72;
+  margin-bottom:30px;
+  max-width:310px;margin-inline:auto;
+}
+
+/* ── Reaction ── */
+#reaction{
+  min-height:24px;
+  font-family:'Lora',serif;font-style:italic;
+  font-size:.9rem;color:var(--pink2);
+  margin-bottom:12px;
+  opacity:0;transform:translateY(5px);
+  transition:opacity .3s ease,transform .35s cubic-bezier(.34,1.5,.64,1);
+}
+#reaction.show{opacity:1;transform:none}
+
+/* ── Buttons ── */
+.btn-row{
+  display:flex;gap:12px;
+  justify-content:center;align-items:center;
+  flex-wrap:wrap;
+}
+
+.btn{
+  font-family:'DM Sans',sans-serif;
+  font-size:.9rem;font-weight:600;
+  border:none;border-radius:100px;
+  cursor:pointer;padding:13px 34px;
+  letter-spacing:.2px;white-space:nowrap;
+  transition:transform .25s cubic-bezier(.34,1.56,.64,1),
+             box-shadow .25s ease, opacity .3s;
+}
+
+#yes-btn{
+  background:linear-gradient(135deg,#f5c842 0%,#e8870a 100%);
+  color:#fff;
+  box-shadow:0 4px 20px rgba(232,135,10,.35),
+             0 1px 0 rgba(255,255,255,.3) inset;
+  position:relative;overflow:hidden;
+}
+#yes-btn::after{
+  content:'';position:absolute;
+  top:-50%;left:-70%;width:50%;height:200%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);
+  transform:skewX(-20deg);
+  animation:sweep 3s ease-in-out infinite;
+}
+@keyframes sweep{0%{left:-70%}40%,100%{left:130%}}
+#yes-btn:hover{transform:translateY(-3px) scale(1.03);
+  box-shadow:0 10px 28px rgba(232,135,10,.45)}
+#yes-btn:active{transform:scale(.97)}
+
+#no-btn{
+  background:rgba(61,38,8,.05);
+  color:rgba(61,38,8,.38);
+  border:1px solid rgba(61,38,8,.09);
+  transition:left .13s ease, top .13s ease,
+             transform .3s ease, opacity .3s ease;
+}
+#no-btn:hover{background:rgba(61,38,8,.08)}
+
+/* ── Yes Screen ── */
+#yes-screen{
+  position:fixed;inset:0;z-index:200;
+  display:none;align-items:center;justify-content:center;
+  flex-direction:column;text-align:center;padding:32px;
+}
+#yes-screen.active{display:flex}
+
+.yes-bg{
+  position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(150deg,#f9e8c4,#ffce7a,#fdac55,#ff760e);
+  background-size:250% 250%;
+  animation:bgShift 5s ease infinite;
+}
+@keyframes bgShift{
+  0%  {background-position:0% 50%}
+  50% {background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* subtle noise on yes bg */
+.yes-bg::after{
+  content:'';position:absolute;inset:0;
+  opacity:.04;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:160px;
+}
+
+.yes-card{
+  background:rgba(255,255,255,.26);
+  backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,.4);
+  border-radius:28px;
+  padding:48px 40px;
+  max-width:400px;width:92vw;
+  animation:yesIn .85s cubic-bezier(.34,1.5,.64,1) both;
+}
+@keyframes yesIn{
+  from{opacity:0;transform:scale(.75) translateY(20px)}
+  to  {opacity:1;transform:none}
+}
+
+.yes-emoji{
+  font-size:4rem;
+  display:block;margin-bottom:14px;
+  animation:emojiPop .8s cubic-bezier(.34,1.56,.64,1) .15s both;
+}
+@keyframes emojiPop{
+  from{transform:scale(0) rotate(-30deg);opacity:0}
+  to  {transform:none;opacity:1}
+}
+
+.yes-title{
+  font-family:'Lora',serif;
+  font-size:clamp(1.8rem,6vw,2.6rem);
+  font-weight:600;color:#fff;
+  text-shadow:0 2px 16px rgba(0,0,0,.1);
+  margin-bottom:12px;letter-spacing:-.02em;
+  animation:fadeUp .7s ease .35s both;
+}
+.yes-msg{
+  font-size:.93rem;
+  color:rgba(255,255,255,.82);
+  line-height:1.78;
+  animation:fadeUp .7s ease .55s both;
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(16px)}
+  to  {opacity:1;transform:none}
+}
+
+.hearts{
+  display:flex;gap:8px;justify-content:center;
+  margin-top:20px;
+  animation:fadeUp .7s ease .75s both;
+}
+.hearts span{
+  font-size:1.4rem;
+  animation:hb 1.4s ease-in-out infinite;
+}
+.hearts span:nth-child(2){animation-delay:.14s}
+.hearts span:nth-child(3){animation-delay:.28s}
+.hearts span:nth-child(4){animation-delay:.42s}
+.hearts span:nth-child(5){animation-delay:.56s}
+@keyframes hb{
+  0%,100%{transform:scale(1)}
+  35%{transform:scale(1.3)}
+  65%{transform:scale(.9)}
+}
+
+/* ── Confetti ── */
+.conf{
+  position:fixed;pointer-events:none;z-index:999;
+  animation:cfall linear forwards;
+}
+@keyframes cfall{
+  0%  {transform:translateY(-20px) rotate(0) scale(1);opacity:1}
+  100%{transform:translateY(105vh)  rotate(700deg) scale(.6);opacity:0}
+}
+</style>
+</head>
+<body>
+
+<div class="bg"></div>
+<div class="grain"></div>
+<div id="floats"></div>
+
+<!-- Card -->
+<div class="card" id="card">
+
+  <div class="avi-wrap">
+    <div class="avi-glow"></div>
+    <div class="avi-border"></div>
+    <div class="avi-inner">
+      🐰
+      <!-- Thay bằng ảnh: <img src="anh-em.jpg" alt=""> -->
+    </div>
+    <div class="avi-badge">🌼</div>
+  </div>
+
+  <div class="label">
+    <span>🌼</span> nhắn gửi đến chị bé <span>🌼</span>
+  </div>
+
+  <div class="question">
+    Chị có đồng ý <em>đi ăn</em><br>cùng em không?
+  </div>
+
+  <div class="line"></div>
+
+  <div class="note">
+    Thứ 7 tuần này liệu chị có rảnh <br>
+    để đi ăn cùng em không ạ? 🥹
+  </div>
+
+  <div id="reaction"></div>
+
+  <div class="btn-row" id="btnRow">
+    <button class="btn" id="yes-btn" onclick="handleYes()">Ok em 🫶🏻</button>
+    <button class="btn" id="no-btn">Không 🙈</button>
+  </div>
+
+</div>
+
+<!-- Yes screen -->
+<div id="yes-screen">
+  <div class="yes-bg"></div>
+  <div class="yes-card">
+    <span class="yes-emoji">🥰</span>
+    <div class="yes-title">Ya, chị đồng ý rồi!</div>
+    <div class="yes-msg">
+
+    </div>
+    <div class="hearts">
+      <span>🥞</span><span>🥓</span><span>🥐</span><span>🍔</span><span>🌯</span>
+    </div>
+  </div>
+</div>
+
+<script>
+/* floating soft icons */
+const items = ['🌻','⭐','🌟','🌼','✨','🍊','🌕','💛','🌾','🔆'];
+function spawn(){
+  const el = document.createElement('span');
+  el.className = 'fl';
+  el.textContent = items[Math.floor(Math.random()*items.length)];
+  const dur = 9 + Math.random()*10;
+  el.style.cssText = `
+    left:${Math.random()*105}vw;
+    font-size:${.65+Math.random()*.9}rem;
+    animation-duration:${dur}s;
+    animation-delay:${Math.random()*4}s;
+    filter:opacity(.6) drop-shadow(0 1px 3px rgba(0,0,0,.06));
+  `;
+  document.getElementById('floats').appendChild(el);
+  setTimeout(()=>el.remove(),(dur+5)*1000);
+}
+for(let i=0;i<10;i++) spawn();
+setInterval(spawn, 1400);
+
+/* no button */
+const msgs = [
+  "Thôi mà chị ơi... 🥺",
+  "Năn nỉ chị mà...",
+  "Thôi ừ đi cho em vui 👉👈",
+];
+
+const noBtn = document.getElementById('no-btn');
+const reaction = document.getElementById('reaction');
+let n = 0;
+
+function dodge(e){
+  e.preventDefault();
+  n++;
+
+  reaction.classList.remove('show');
+  reaction.textContent = msgs[Math.min(n-1, msgs.length-1)];
+  void reaction.offsetWidth;
+  reaction.classList.add('show');
+
+  // shrink no button
+  const sc  = Math.max(.3, 1 - n*.09);
+  const op  = Math.max(.15, 1 - n*.11);
+  const bw  = noBtn.offsetWidth  || 100;
+  const bh  = noBtn.offsetHeight || 46;
+  const pad = 24;
+  const rx  = pad + Math.random() * (innerWidth  - bw - pad*2);
+  const ry  = pad + Math.random() * (innerHeight - bh - pad*2);
+
+  Object.assign(noBtn.style, {
+    position:'fixed', left:rx+'px', top:ry+'px',
+    zIndex:'50', transform:`scale(${sc})`, opacity:op
+  });
+
+  // grow yes button slightly
+  const yes = document.getElementById('yes-btn');
+  const ys  = Math.min(1.18, 1 + n*.035);
+  yes.style.transform  = `scale(${ys})`;
+  yes.style.transition = 'transform .4s cubic-bezier(.34,1.5,.64,1)';
+}
+
+noBtn.addEventListener('mouseover', dodge);
+noBtn.addEventListener('touchstart', dodge, {passive:false});
+
+/* yes */
+function handleYes(){
+  burst();
+  setTimeout(()=>{
+    document.getElementById('yes-screen').classList.add('active');
+    heartRain();
+  }, 320);
+}
+window.handleYes = handleYes;
+
+function burst(){
+  // warm amber & golden confetti
+  const palette = ['#f5c842','#f5a623','#fde8a0','#e8870a','#fbc95a','#fddd70','#ffffff','#fde097'];
+  for(let i=0;i<90;i++){
+    const c = document.createElement('div');
+    c.className = 'conf';
+    const s = 5 + Math.random()*9;
+    Object.assign(c.style,{
+      left: Math.random()*100+'vw', top:'-16px',
+      width:s+'px', height:s+'px',
+      background: palette[Math.floor(Math.random()*palette.length)],
+      borderRadius: Math.random()>.45 ? '50%' : '3px',
+      animationDuration: (1.8+Math.random()*3)+'s',
+      animationDelay:    (Math.random()*.6)+'s',
+    });
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(), 6000);
+  }
+}
+
+function heartRain(){
+  const h = ['🌻','🌟','✨','🌼','⭐','🍊','🌕','💛'];
+  let k = 0;
+  const id = setInterval(()=>{
+    const p = document.createElement('span');
+    p.className = 'fl';
+    p.textContent = h[Math.floor(Math.random()*h.length)];
+    Object.assign(p.style,{
+      left: Math.random()*105+'vw',
+      fontSize: (1+Math.random()*1.6)+'rem',
+      animationDuration: (3+Math.random()*4)+'s',
+      animationDelay:'0s', opacity:'0',
+      zIndex:'999', position:'fixed'
+    });
+    document.getElementById('floats').appendChild(p);
+    setTimeout(()=>p.remove(), 9000);
+    if(++k > 55) clearInterval(id);
+  }, 90);
+}
+</script>
+</body>
+</html>
